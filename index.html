@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Placement Tracker</title>
+  <meta name="description" content="Track your company applications, assessment statuses, and job offers with our Student Placement Tracker.">
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Boxicons for premium icons -->
+  <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+</head>
+<body>
+
+  <div class="app-container">
+    <aside class="sidebar">
+      <div class="brand">
+        <i class='bx bxs-graduation'></i>
+        <h2>Placement<br>Tracker</h2>
+      </div>
+      <nav class="menu">
+        <a href="#" class="active"><i class='bx bxs-dashboard'></i> Dashboard</a>
+        <a href="#" id="open-new-modal"><i class='bx bx-plus-circle'></i> Add New</a>
+      </nav>
+      <div class="user-profile">
+        <div class="avatar"><i class='bx bxs-user'></i></div>
+        <div class="info">
+          <h4>Naisha Chawla</h4>
+          <p>CSE student</p>
+        </div>
+      </div>
+    </aside>
+
+    <main class="content">
+      <header class="top-nav">
+        <h1>Dashboard overview</h1>
+        <div class="date" id="current-date">--</div>
+      </header>
+
+      <section class="stats-grid">
+        <div class="stat-card glass">
+          <div class="icon-wrap applications"><i class='bx bx-briefcase' ></i></div>
+          <div class="details">
+            <h3>Total Applied</h3>
+            <h2 id="stat-total">0</h2>
+          </div>
+        </div>
+        <div class="stat-card glass">
+          <div class="icon-wrap interviews"><i class='bx bx-calendar-check' ></i></div>
+          <div class="details">
+            <h3>In Progress</h3>
+            <h2 id="stat-progress">0</h2>
+          </div>
+        </div>
+        <div class="stat-card glass">
+          <div class="icon-wrap offers"><i class='bx bx-party'></i></div>
+          <div class="details">
+            <h3>Offers Received</h3>
+            <h2 id="stat-offers">0</h2>
+          </div>
+        </div>
+        <div class="stat-card glass">
+          <div class="icon-wrap rejected"><i class='bx bx-x-circle'></i></div>
+          <div class="details">
+            <h3>Rejected</h3>
+            <h2 id="stat-rejected">0</h2>
+          </div>
+        </div>
+      </section>
+
+      <section class="applications-section glass">
+        <div class="section-header">
+          <h2>Recent Applications</h2>
+          <div class="filter-wrap">
+            <select id="status-filter">
+              <option value="All">All Status</option>
+              <option value="Applied">Applied</option>
+              <option value="Assessment">Assessment</option>
+              <option value="Interview">Interview</option>
+              <option value="Offer">Offer</option>
+              <option value="Rejected">Rejected</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-responsive">
+          <table id="applications-table">
+            <thead>
+              <tr>
+                <th>Company</th>
+                <th>Role</th>
+                <th>Date Applied</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="applications-tbody">
+              <!-- Dynamically populated via JS -->
+            </tbody>
+          </table>
+          <div id="empty-state" class="empty-state hidden">
+             <i class='bx bx-folder-open'></i>
+             <p>No applications found. Start tracking by adding a new one!</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal for Creating/Editing -->
+  <div class="modal" id="app-modal">
+    <div class="modal-content glass-strong">
+      <div class="modal-header">
+        <h2 id="modal-title">Add New Application</h2>
+        <button class="close-btn" id="close-modal"><i class='bx bx-x'></i></button>
+      </div>
+      <form id="app-form">
+        <input type="hidden" id="entry-id">
+        <div class="form-group">
+          <label for="company">Company Name</label>
+          <input type="text" id="company" required placeholder="e.g. Google">
+        </div>
+        <div class="form-group">
+          <label for="role">Job Role</label>
+          <input type="text" id="role" required placeholder="e.g. Frontend Engineer">
+        </div>
+        <div class="form-group">
+          <label for="date-applied">Date Applied</label>
+          <input type="date" id="date-applied" required>
+        </div>
+        <div class="form-group">
+          <label for="status">Current Status</label>
+          <select id="status" required>
+            <option value="Applied">Applied</option>
+            <option value="Assessment">Assessment Phase</option>
+            <option value="Interview">Interview Scheduled</option>
+            <option value="Offer">Offer Received</option>
+            <option value="Rejected">Rejected</option>
+          </select>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn btn-secondary" id="cancel-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Application</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
